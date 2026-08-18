@@ -93,6 +93,7 @@ GET /health
 | `npm run dev:backend` | Запустить backend с автоматической перезагрузкой |
 | `npm run build` | Проверить TypeScript и собрать frontend |
 | `npm run lint` | Проверить frontend с помощью Oxlint |
+| `npm run gallery:generate` | Обновить манифест галереи по файлам изображений |
 | `npm run preview` | Локально открыть production-сборку frontend |
 
 Для сборки и запуска backend отдельно:
@@ -133,7 +134,15 @@ ugtransgas/
 
 ## Галерея работ
 
-Фотографии хранятся в `frontend/public/works-gallery/<марка>/`, а данные для интерфейса — в `frontend/public/works-gallery/manifest.json`. При добавлении или удалении изображений необходимо также актуализировать манифест.
+Фотографии хранятся в `frontend/public/works-gallery/<марка>/`, а данные для интерфейса — в `frontend/public/works-gallery/manifest.json`. Название папки используется как slug марки.
+
+Манифест автоматически обновляется перед `npm run dev` и `npm run build`. Его также можно создать вручную:
+
+```bash
+npm run gallery:generate
+```
+
+Генератор сканирует папки марок, находит изображения в поддерживаемых форматах (`AVIF`, `GIF`, `JPEG`, `PNG` и `WebP`) и сортирует их по имени. Настройки отображаемых названий отдельных марок находятся в `frontend/scripts/generate-gallery-manifest.mjs`.
 
 ## Развертывание
 

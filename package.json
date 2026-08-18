@@ -13,6 +13,7 @@
     "dev": "npm --workspace frontend run dev",
     "build": "npm --workspace frontend run build",
     "lint": "npm --workspace frontend run lint",
+    "gallery:generate": "npm --workspace frontend run gallery:generate",
     "preview": "npm --workspace frontend run preview",
     "dev:frontend": "npm --workspace frontend run dev",
     "dev:backend": "npm --workspace backend run dev"

@@ -7,7 +7,10 @@
     "node": "20.x"
   },
   "scripts": {
+    "gallery:generate": "node scripts/generate-gallery-manifest.mjs",
+    "predev": "npm run gallery:generate",
     "dev": "vite",
+    "prebuild": "npm run gallery:generate",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"

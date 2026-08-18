@@ -6,7 +6,6 @@ type WorkImage = {
   brand: string;
   slug: string;
   src: string;
-  original: string;
 };
 
 const pageSize = 18;
