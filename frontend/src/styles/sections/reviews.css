@@ -6,10 +6,14 @@
 
 .reviews-panel {
   display: grid;
-  grid-template-columns: minmax(220px, 0.72fr) 180px minmax(320px, 1fr) auto;
-  gap: 18px;
-  align-items: center;
-  padding: 18px;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 2fr);
+  grid-template-areas:
+    "summary summary"
+    "rating snippets"
+    "link snippets";
+  gap: 24px 32px;
+  align-items: start;
+  padding: clamp(20px, 3vw, 36px);
   border: 1px solid rgba(22, 22, 21, 0.1);
   border-radius: 8px;
   background:
@@ -18,46 +22,57 @@
   box-shadow: 0 18px 50px rgba(22, 22, 21, 0.1);
 }
 
-.reviews-summary,
-.reviews-snippets {
+.reviews-summary {
+  grid-area: summary;
   display: grid;
-  gap: 10px;
-  padding: 4px 8px;
+  gap: var(--heading-gap);
+}
+
+.reviews-snippets {
+  grid-area: snippets;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-self: stretch;
 }
 
 .reviews-summary h2 {
   color: var(--ink-950);
   font-size: clamp(26px, 3vw, 38px);
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .reviews-snippet {
   display: grid;
-  gap: 4px;
+  grid-template-rows: 1fr auto;
+  gap: 24px;
   margin: 0;
-  padding: 0 0 0 12px;
+  padding: 20px;
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 253, 243, 0.4);
   border-left: 2px solid rgba(215, 25, 32, 0.32);
 }
 
 .reviews-snippet p {
   color: var(--text);
-  font-size: 14px;
-  font-weight: 780;
-  line-height: 1.35;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .reviews-snippet cite {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px;
   font-style: normal;
-  font-weight: 900;
+  font-weight: 750;
 }
 
 .reviews-rating {
+  grid-area: rating;
   display: grid;
-  gap: 4px;
+  gap: 10px;
   justify-items: center;
-  padding: 16px 14px;
+  padding: 24px 16px;
   border: 1px solid rgba(22, 22, 21, 0.1);
   border-radius: 8px;
   background:
@@ -76,7 +91,7 @@
 
 .reviews-rating__score strong {
   color: var(--paper);
-  font-size: 42px;
+  font-size: 56px;
   line-height: 1;
 }
 
@@ -88,11 +103,42 @@
 
 .reviews-rating small {
   color: rgba(255, 253, 243, 0.64);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .reviews-link {
-  justify-self: end;
-  white-space: nowrap;
+  grid-area: link;
+  justify-self: stretch;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.reviews-link svg {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 1040px) {
+  .reviews-snippets {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .reviews-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "summary"
+      "rating"
+      "snippets"
+      "link";
+    gap: 24px;
+  }
+
+  .reviews-snippet {
+    gap: 18px;
+    padding: 18px;
+  }
 }

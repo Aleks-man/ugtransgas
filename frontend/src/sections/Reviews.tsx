@@ -18,16 +18,16 @@ export function Reviews() {
       <div className="container reviews-panel">
         <div className="reviews-summary">
           <span className="eyebrow">Отзывы</span>
-          <h2>4.8 в Яндекс Картах</h2>
+          <h2>Что говорят наши клиенты</h2>
         </div>
 
         <div className="reviews-rating" aria-label="Рейтинг на Яндекс Картах">
           <div className="reviews-rating__score">
             <Star size={30} fill="currentColor" />
-            <strong>4.8</strong>
+            <strong>4,8</strong>
           </div>
-          <span>98 отзывов</span>
-          <small>215 оценок на Яндекс Картах</small>
+          <span>На Яндекс Картах</span>
+          <small>98 отзывов · 215 оценок</small>
         </div>
 
         <div className="reviews-snippets">
@@ -40,7 +40,7 @@ export function Reviews() {
         </div>
 
         <a className="button button--primary reviews-link" href={yandexReviewsUrl} target="_blank" rel="noreferrer">
-          Читать далее
+          Все отзывы на Яндекс Картах
           <ExternalLink size={18} />
         </a>
       </div>
