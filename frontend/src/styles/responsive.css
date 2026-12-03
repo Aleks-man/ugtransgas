@@ -546,13 +546,6 @@
   }
 }
 
-@media (min-width: 552px) and (max-width: 760px) {
-  .service-detail-card {
-    min-height: 0;
-    gap: 14px;
-    padding: 20px;
-  }
-}
 
 @media (max-width: 660px) {
   .gallery-brand-select {

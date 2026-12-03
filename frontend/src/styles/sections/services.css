@@ -69,7 +69,7 @@
 .pricing-grid,
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--card-gap);
 }
 
@@ -79,14 +79,36 @@
   border-radius: 8px;
 }
 
-.service-card {
+.service-card,
+.service-detail-card,
+.price-card {
   display: grid;
-  gap: 16px;
-  min-height: 248px;
-  align-content: start;
-  padding: 22px;
+  min-width: 0;
+  gap: var(--card-content-gap);
+  padding: var(--card-padding);
   border: 1px solid var(--line);
-  background: rgba(248, 240, 216, 0.86);
+  border-radius: 8px;
+  background: rgba(248, 240, 216, 0.9);
+  box-shadow: 0 18px 50px rgba(22, 22, 21, 0.08);
+}
+
+.service-card,
+.service-detail-card {
+  align-content: start;
+}
+
+.service-card h3,
+.service-detail-card h3 {
+  color: var(--ink-950);
+  font-size: var(--card-title-size);
+  line-height: 1.2;
+}
+
+.service-card p,
+.service-detail-card p,
+.price-card p {
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 .service-card p,
@@ -97,8 +119,8 @@
 
 .icon-badge {
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: var(--card-icon-size);
+  height: var(--card-icon-size);
   place-items: center;
   border-radius: 8px;
   background: var(--mint);
@@ -130,4 +152,13 @@
 .benefit svg {
   flex: 0 0 auto;
   color: var(--brand-red-dark);
+}
+
+@supports (grid-template-rows: subgrid) {
+  .services-grid > .service-card,
+  .service-detail-grid > .service-detail-card,
+  .pricing-grid > .price-card {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
 }

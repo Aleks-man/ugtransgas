@@ -1,14 +1,9 @@
 .pricing-grid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .price-card {
-  display: grid;
   grid-template-rows: auto 1fr auto;
-  gap: 22px;
-  padding: 24px;
-  border: 1px solid var(--line);
-  background: rgba(248, 240, 216, 0.9);
 }
 
 .price-card--featured {
@@ -19,7 +14,7 @@
 
 .price-card__name {
   display: inline-flex;
-  margin-bottom: 18px;
+  margin-bottom: var(--card-content-gap);
   border-radius: 999px;
   background: var(--mint);
   color: var(--brand-red);
@@ -33,7 +28,7 @@
   color: var(--ink-950);
   font-size: 38px;
   line-height: 1;
-  margin-bottom: 12px;
+  margin-bottom: var(--card-content-gap);
 }
 
 .price-card ul {
@@ -47,18 +42,28 @@
 
 .price-card li {
   display: flex;
+  align-items: flex-start;
   gap: 10px;
   color: var(--text);
+  font-size: 16px;
   font-weight: 750;
+  line-height: 1.5;
 }
 
 .price-card li svg {
   flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
   color: var(--brand-red);
 }
 
 .price-card .button {
   align-self: end;
+  width: 100%;
   min-height: 48px;
+  padding: 12px 16px;
+  text-align: center;
+  line-height: 1.4;
 }
 

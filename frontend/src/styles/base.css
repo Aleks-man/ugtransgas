@@ -33,6 +33,10 @@
   --copy-gap: 18px;
   --content-gap: 36px;
   --card-gap: 24px;
+  --card-padding: 28px;
+  --card-content-gap: 20px;
+  --card-title-size: 22px;
+  --card-icon-size: 48px;
 }
 
 @media (max-width: 1040px) {
@@ -41,6 +45,10 @@
     --section-y-compact: 40px;
     --content-gap: 32px;
     --card-gap: 20px;
+    --card-padding: 24px;
+    --card-content-gap: 18px;
+    --card-title-size: 21px;
+    --card-icon-size: 44px;
   }
 }
 
@@ -50,6 +58,17 @@
     --section-y-compact: 30px;
     --content-gap: 24px;
     --card-gap: 16px;
+    --card-padding: 20px;
+    --card-content-gap: 16px;
+    --card-title-size: 20px;
+    --card-icon-size: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --card-padding: 16px;
+    --card-content-gap: 14px;
   }
 }
 
