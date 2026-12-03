@@ -349,16 +349,6 @@
     white-space: nowrap;
   }
 
-  .hero-proof {
-    gap: 8px;
-  }
-
-  .hero-proof__item {
-    min-height: 38px;
-    padding: 8px 10px;
-    font-size: 13px;
-  }
-
   .hero-copy p,
   .section-header p,
   .contact-copy p {

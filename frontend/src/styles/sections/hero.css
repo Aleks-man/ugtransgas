@@ -102,7 +102,8 @@
   font-size: clamp(36px, 4vw, 54px);
   line-height: 1.04;
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: none;
+  text-wrap: balance;
   text-shadow: 0 16px 46px rgba(0, 0, 0, 0.24);
 }
 
@@ -160,43 +161,72 @@ h3 {
 }
 
 .hero-proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 253, 243, 0.18);
+  border-bottom: 1px solid rgba(255, 253, 243, 0.18);
 }
 
 .hero-proof__item {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-content: start;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 9px 12px;
-  border: 1px solid rgba(255, 253, 243, 0.16);
-  border-radius: 8px;
-  background: rgba(9, 9, 8, 0.46);
+  min-width: 0;
+  padding: 0 16px;
   color: rgba(255, 253, 243, 0.9);
   font-size: 14px;
-  font-weight: 750;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(12px);
+  line-height: 1.4;
+}
+
+.hero-proof__item:first-child {
+  padding-left: 0;
+}
+
+.hero-proof__item:last-child {
+  padding-right: 0;
+}
+
+.hero-proof__item + .hero-proof__item {
+  border-left: 1px solid rgba(255, 253, 243, 0.18);
 }
 
 .hero-proof__item svg {
-  flex: 0 0 auto;
   color: var(--brand-yellow);
-  fill: var(--brand-yellow);
 }
 
 .hero-proof__item strong {
   color: var(--brand-yellow);
-  font-size: 20px;
+  font-size: 24px;
   line-height: 1;
+}
+
+.hero-proof__item span {
+  grid-column: 1 / -1;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.hero-actions .button--primary {
+  min-height: 50px;
+  padding-inline: 24px;
+}
+
+.hero-actions .button--ghost {
+  border-color: rgba(255, 253, 243, 0.3);
+  background: rgba(9, 9, 8, 0.3);
+  color: var(--paper);
+}
+
+.hero-actions .button--ghost:hover {
+  border-color: rgba(255, 253, 243, 0.6);
+  background: rgba(9, 9, 8, 0.5);
 }
 
 .hero-trust {
@@ -284,4 +314,20 @@ h3 {
 
 .stat--soft span {
   color: var(--ink-900);
+}
+
+@media (max-width: 760px) {
+  .hero-proof {
+    padding-block: 16px;
+  }
+
+  .hero-proof__item {
+    gap: 8px 6px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .hero-proof__item strong {
+    font-size: 22px;
+  }
 }

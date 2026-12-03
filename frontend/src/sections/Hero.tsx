@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Award,
   CheckCircle2,
   Star,
@@ -24,12 +23,18 @@ export function Hero() {
           </div>
           <h1>Установка метанового и пропанового ГБО под ключ</h1>
           <p>
-            Подбираем оборудование с учетом особенностей автомобиля, выполняем
-            аккуратный монтаж, настраиваем систему и проверяем ее работу перед
-            выдачей. После установки консультируем по эксплуатации и дальнейшему
-            обслуживанию.
+            Подберём ГБО под ваш автомобиль, аккуратно установим и настроим.
+            Проверим работу системы и поможем с дальнейшим обслуживанием.
           </p>
-          <div className="hero-proof">
+          <div className="hero-actions">
+            <a className="button button--primary" href="/contacts">
+              Рассчитать стоимость
+            </a>
+            <a className="button button--ghost" href="/services">
+              Как проходит установка
+            </a>
+          </div>
+          <div className="hero-proof" role="group" aria-label="Опыт и оценка сервиса">
             <div className="hero-proof__item">
               <Star size={18} />
               <strong>4,8</strong>
@@ -38,7 +43,7 @@ export function Hero() {
             <div className="hero-proof__item">
               <ThumbsUp size={18} />
               <strong>1000+</strong>
-              <span>довольных клиентов и установок</span>
+              <span>установок ГБО</span>
             </div>
             <div className="hero-proof__item">
               <Award size={18} />
@@ -46,18 +51,9 @@ export function Hero() {
               <span>лет опыта</span>
             </div>
           </div>
-          <div className="hero-actions">
-            <a className="button button--primary" href="/contacts">
-              Рассчитать установку
-              <ArrowRight size={18} />
-            </a>
-            <a className="button button--ghost" href="/services">
-              Как проходит установка
-            </a>
-          </div>
           <div className="hero-trust">
             <CheckCircle2 size={18} />
-            <span>Бесплатный технический осмотр перед подбором комплекта</span>
+            <span>Бесплатный осмотр перед подбором ГБО</span>
           </div>
         </motion.div>
 
