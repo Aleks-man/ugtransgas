@@ -39,7 +39,7 @@ export function Reviews() {
           ))}
         </div>
 
-        <a className="button button--primary reviews-link" href={yandexReviewsUrl} target="_blank" rel="noreferrer">
+        <a className="button button--ghost reviews-link" href={yandexReviewsUrl} target="_blank" rel="noreferrer">
           Все отзывы на Яндекс Картах
           <ExternalLink size={18} />
         </a>

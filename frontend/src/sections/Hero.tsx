@@ -30,7 +30,7 @@ export function Hero() {
             <a className="button button--primary" href="/contacts">
               Рассчитать стоимость
             </a>
-            <a className="button button--ghost" href="/services">
+            <a className="button button--ghost button--dark" href="/services">
               Как проходит установка
             </a>
           </div>

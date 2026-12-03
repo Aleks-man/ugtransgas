@@ -289,7 +289,7 @@ export function GalleryPage() {
 
                 {visibleCount < activeImages.length ? (
                   <button
-                    className="button button--primary gallery-more"
+                    className="button button--ghost gallery-more"
                     onClick={() => setVisibleCount((count) => count + pageSize)}
                     type="button"
                   >

@@ -479,8 +479,6 @@
 
   .work-archive-actions .button {
     width: 100%;
-    padding: 0 10px;
-    text-align: center;
   }
 
   .brands-section {
@@ -526,5 +524,11 @@
 @media (max-width: 660px) {
   .gallery-brand-select {
     width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .work-archive-actions {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

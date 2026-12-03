@@ -82,11 +82,11 @@ export function Work() {
             примеров монтажа на похожих машинах.
           </p>
           <div className="work-archive-actions">
-            <AppLink className="button button--primary" to="/works">
+            <AppLink className="button button--ghost button--dark" to="/works">
               Смотреть галерею
             </AppLink>
             <AppLink
-              className="button button--ghost button--dark"
+              className="button button--primary"
               to="/contacts"
             >
               Запросить примеры

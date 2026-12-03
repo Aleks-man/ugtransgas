@@ -98,15 +98,9 @@
 
 .work-archive-actions {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-}
-
-.button--dark {
-  border-color: rgba(255, 253, 243, 0.18);
-  background: rgba(255, 253, 243, 0.08);
-  color: var(--paper);
+  gap: 12px;
 }
 
 .footer {
