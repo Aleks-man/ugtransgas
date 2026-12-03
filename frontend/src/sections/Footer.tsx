@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Clock3, Mail, MapPin, Maximize2, MessageCircle, Minimize2, Phone, Send, X } from "lucide-react";
+import { Clock3, Mail, MapPin, Maximize2, Minimize2, Phone, X } from "lucide-react";
 import { Logo } from "../components/Logo";
+import { MessengerLinks } from "../components/MessengerLinks";
 import { contactInfo } from "../data/site";
 
 const licenseImageUrl = "https://ugtransgas.ru/image/license.jpg";
@@ -57,19 +58,8 @@ export function Footer() {
                 <Mail size={16} />
                 <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
               </li>
-              <li>
-                <Send size={16} />
-                <a href={contactInfo.telegram} target="_blank" rel="noreferrer">
-                  Telegram
-                </a>
-              </li>
-              <li>
-                <MessageCircle size={16} />
-                <a href={contactInfo.whatsapp} target="_blank" rel="noreferrer">
-                  WhatsApp
-                </a>
-              </li>
             </ul>
+            <MessengerLinks dark />
           </section>
 
           <section className="footer__column" aria-label="Адрес и документы">

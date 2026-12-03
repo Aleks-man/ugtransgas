@@ -120,13 +120,15 @@
 
 .footer__inner {
   display: grid;
-  grid-template-columns: minmax(280px, 1.15fr) minmax(190px, 0.72fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 34px;
   align-items: start;
 }
 
 .footer__brand,
 .footer__column {
+  min-width: 0;
+  align-content: start;
   display: grid;
   gap: 18px;
 }
@@ -201,14 +203,17 @@
   margin-top: 30px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 253, 243, 0.1);
-  color: rgba(255, 253, 243, 0.56);
-  font-size: 12px;
+  color: rgba(255, 253, 243, 0.72);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   text-align: center;
 }
 
 .footer__bottom button {
-  color: rgba(255, 253, 243, 0.7);
-  font-size: 12px;
+  color: rgba(255, 253, 243, 0.86);
+  font-size: 14px;
+  min-height: 44px;
 }
 
 .license-lightbox {
