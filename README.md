@@ -21,7 +21,7 @@
 
 ## Требования
 
-- Node.js 20.x;
+- Node.js 26.x;
 - npm (поставляется вместе с Node.js).
 
 ## Быстрый старт
@@ -150,6 +150,6 @@ Frontend можно развернуть как статическое Vite-пр
 - Root Directory: `frontend`;
 - Build Command: `npm run build`;
 - Output Directory: `dist`;
-- Node.js: `20.x`.
+- Node.js: `26.x`.
 
 Backend разворачивается отдельно как Node.js-сервис. Перед production-запуском потребуется настроить переменные окружения и реализовать необходимые API-методы.
