@@ -275,7 +275,7 @@
   }
 
   .hero-section {
-    padding-top: 28px;
+    padding: 28px 0 34px;
     background:
       linear-gradient(
         180deg,
@@ -357,10 +357,6 @@
     min-height: 38px;
     padding: 8px 10px;
     font-size: 13px;
-  }
-
-  .section-header {
-    margin-bottom: 22px;
   }
 
   .hero-copy p,

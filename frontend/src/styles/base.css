@@ -27,9 +27,30 @@
   --text-muted-on-dark: rgba(255, 253, 243, 0.86);
   --muted: var(--text-muted);
   --shadow: 0 24px 70px rgba(22, 22, 21, 0.16);
-  --section-y: 38px;
-  --section-y-compact: 54px;
-  --section-y-large: 84px;
+  --section-y: 72px;
+  --section-y-compact: 48px;
+  --heading-gap: 12px;
+  --copy-gap: 18px;
+  --content-gap: 36px;
+  --card-gap: 24px;
+}
+
+@media (max-width: 1040px) {
+  :root {
+    --section-y: 52px;
+    --section-y-compact: 40px;
+    --content-gap: 32px;
+    --card-gap: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --section-y: 30px;
+    --section-y-compact: 30px;
+    --content-gap: 24px;
+    --card-gap: 16px;
+  }
 }
 
 * {

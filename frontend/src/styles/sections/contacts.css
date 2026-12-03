@@ -7,7 +7,7 @@
 
 .contact-eyebrow {
   display: inline-block;
-  margin-bottom: 18px;
+  margin-bottom: var(--heading-gap);
 }
 
 .contacts-grid {
@@ -19,7 +19,7 @@
 
 .contact-copy {
   display: grid;
-  gap: 18px;
+  gap: var(--copy-gap);
 }
 
 .contact-copy .button {

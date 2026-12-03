@@ -3,7 +3,11 @@
   z-index: 1;
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 15px;
+  gap: var(--content-gap) 48px;
+}
+
+.process-grid .section-header {
+  margin-bottom: 0;
 }
 
 .process-section {

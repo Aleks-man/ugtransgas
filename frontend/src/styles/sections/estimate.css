@@ -17,6 +17,11 @@
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
 }
 
+.estimate-panel .eyebrow {
+  display: block;
+  margin-bottom: var(--heading-gap);
+}
+
 .estimate-panel h2 {
   max-width: 640px;
   color: var(--paper);
@@ -25,7 +30,7 @@
 
 .estimate-panel p {
   max-width: 680px;
-  margin-top: 12px;
+  margin-top: var(--copy-gap);
   color: rgba(255, 253, 243, 0.72);
 }
 

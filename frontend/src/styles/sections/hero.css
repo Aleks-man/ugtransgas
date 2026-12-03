@@ -1,7 +1,7 @@
 .hero-section {
   position: relative;
   overflow: hidden;
-  padding: 52px 0 34px;
+  padding: var(--section-y) 0 var(--section-y-compact);
   background:
     linear-gradient(90deg, rgba(22, 22, 21, 0.94) 0%, rgba(22, 22, 21, 0.82) 42%, rgba(22, 22, 21, 0.5) 100%),
     linear-gradient(

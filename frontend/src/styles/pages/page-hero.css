@@ -1,7 +1,7 @@
 .page-hero {
   position: relative;
   overflow: hidden;
-  padding: 52px 0 68px;
+  padding: var(--section-y) 0;
   background:
     radial-gradient(circle at 82% 18%, rgba(255, 242, 0, 0.18), transparent 30%),
     radial-gradient(circle at 10% 86%, rgba(215, 25, 32, 0.12), transparent 28%),
@@ -58,6 +58,11 @@
   min-width: 0;
 }
 
+.page-hero__grid > div > .eyebrow {
+  display: block;
+  margin-bottom: var(--heading-gap);
+}
+
 .page-hero h1 {
   max-width: 720px;
   color: var(--paper);
@@ -69,7 +74,7 @@
 
 .page-hero p {
   max-width: 720px;
-  margin-top: 20px;
+  margin-top: var(--copy-gap);
   color: rgba(255, 253, 243, 0.82);
   font-size: 18px;
 }
