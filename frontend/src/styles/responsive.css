@@ -312,7 +312,7 @@
 
   .hero-copy h1 {
     max-width: 100%;
-    font-size: 34px;
+    font-size: clamp(30px, 8vw, 34px);
     line-height: 1.08;
   }
 
@@ -337,14 +337,9 @@
   }
 
   .hero-brand-kicker strong {
-    font-size: 11px;
-    white-space: nowrap;
-  }
-
-  .hero-copy p,
-  .section-header p,
-  .contact-copy p {
-    font-size: 16px;
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: normal;
   }
 
   .hero-actions .button {
@@ -366,12 +361,8 @@
 
   .page-hero h1 {
     max-width: 100%;
-    font-size: 36px;
-    line-height: 1.08;
-  }
-
-  .page-hero p {
-    font-size: 16px;
+    font-size: clamp(26px, 6.5vw, 30px);
+    line-height: 1.18;
   }
 
   .page-hero__panel {

@@ -34,7 +34,9 @@
 }
 
 .estimate-panel p {
-  max-width: 680px;
+  max-width: 65ch;
+  font-size: var(--body-size);
+  line-height: 1.6;
   margin-top: var(--copy-gap);
   color: rgba(255, 253, 243, 0.72);
 }
@@ -46,15 +48,19 @@
 
 .estimate-list span {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   color: rgba(255, 253, 243, 0.84);
-  font-weight: 800;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
 }
 
 .estimate-list svg {
   color: var(--brand-yellow);
   flex: 0 0 auto;
+  margin-top: 3px;
 }
 
 

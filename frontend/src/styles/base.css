@@ -37,6 +37,7 @@
   --card-content-gap: 20px;
   --card-title-size: 22px;
   --card-icon-size: 48px;
+  --body-size: 18px;
 }
 
 @media (max-width: 1040px) {
@@ -49,6 +50,7 @@
     --card-content-gap: 18px;
     --card-title-size: 21px;
     --card-icon-size: 44px;
+    --body-size: 17px;
   }
 }
 
@@ -62,6 +64,7 @@
     --card-content-gap: 16px;
     --card-title-size: 20px;
     --card-icon-size: 40px;
+    --body-size: 16px;
   }
 }
 

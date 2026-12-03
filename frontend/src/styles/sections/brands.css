@@ -34,10 +34,11 @@
 }
 
 .brands-copy p {
-  max-width: 720px;
+  max-width: 65ch;
   margin-top: calc(var(--copy-gap) - var(--heading-gap));
   color: var(--text-muted);
-  font-size: 17px;
+  font-size: var(--body-size);
+  line-height: 1.6;
 }
 
 .brands-actions {

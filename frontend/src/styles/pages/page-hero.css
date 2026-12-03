@@ -66,17 +66,18 @@
 .page-hero h1 {
   max-width: 720px;
   color: var(--paper);
-  font-size: clamp(40px, 5.2vw, 68px);
-  line-height: 1.02;
+  font-size: clamp(32px, 3.2vw, 44px);
+  line-height: 1.15;
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: none;
 }
 
 .page-hero p {
-  max-width: 720px;
+  max-width: 65ch;
   margin-top: var(--copy-gap);
   color: rgba(255, 253, 243, 0.82);
-  font-size: 18px;
+  font-size: var(--body-size);
+  line-height: 1.6;
 }
 
 .page-hero__panel {
@@ -97,13 +98,16 @@
   align-items: center;
   gap: 10px;
   color: rgba(255, 253, 243, 0.86);
-  font-weight: 850;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .contact-quick-list span,
 .contact-quick-list a {
   display: grid;
-  grid-template-columns: 24px 1fr;
+  grid-template-columns: 24px minmax(0, 1fr);
   align-items: flex-start;
   gap: 12px;
 }

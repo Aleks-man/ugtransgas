@@ -173,13 +173,16 @@
 .footer__links a,
 .footer__bottom button {
   width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 0;
   border: 0;
   background: transparent;
   color: rgba(255, 253, 243, 0.86);
   cursor: pointer;
   font: inherit;
-  font-weight: 850;
+  font-weight: 700;
   text-decoration: none;
   transition: color 180ms ease;
 }

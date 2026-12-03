@@ -6,6 +6,7 @@
 }
 
 .section-header p {
+  max-width: 65ch;
   margin-top: calc(var(--copy-gap) - var(--heading-gap));
 }
 
@@ -62,7 +63,8 @@
 
 .equipment-band__content p {
   color: rgba(255, 253, 243, 0.74);
-  font-size: 17px;
+  font-size: var(--body-size);
+  line-height: 1.6;
 }
 
 .services-grid,
