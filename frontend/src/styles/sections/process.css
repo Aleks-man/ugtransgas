@@ -2,8 +2,8 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: var(--content-gap) 48px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--content-gap);
 }
 
 .process-grid .section-header {
@@ -31,36 +31,21 @@
 
 .timeline {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.timeline-item {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  align-items: center;
-  gap: 18px;
-  min-height: 96px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(248, 240, 216, 0.86);
+@media (max-width: 1250px) {
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.timeline-item span {
-  display: inline-grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border: 1px solid rgba(215, 25, 32, 0.18);
-  border-radius: 999px;
-  background: rgba(22, 22, 21, 0.05);
-  color: var(--brand-red);
-  font-size: 28px;
-  font-weight: 900;
-}
-
-.timeline-item p {
-  color: var(--ink-950);
-  font-size: 18px;
-  font-weight: 800;
+@media (max-width: 760px) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

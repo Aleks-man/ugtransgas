@@ -49,9 +49,9 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.98fr) minmax(320px, 0.64fr);
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--content-gap);
+  align-items: start;
 }
 
 .page-hero__grid > div {
@@ -81,6 +81,8 @@
 
 .page-hero__panel {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: start;
   gap: 12px;
   padding: 22px;
   border: 1px solid rgba(255, 242, 0, 0.18);

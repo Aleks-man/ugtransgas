@@ -533,10 +533,6 @@
     padding: 30px 0;
   }
 
-  .timeline-item {
-    grid-template-columns: 54px 1fr;
-  }
-
   .license-lightbox {
     padding: 54px 14px 24px;
   }

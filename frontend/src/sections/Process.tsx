@@ -10,14 +10,20 @@ export function Process() {
           title="Порядок установки и обслуживания ГБО"
           text="Перед началом работ осматриваем автомобиль, согласуем комплект оборудования, выполняем монтаж, настройку и финальную проверку системы."
         />
-        <div className="timeline">
-          {workSteps.map((step, index) => (
-            <div className="timeline-item" key={step}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <p>{step}</p>
-            </div>
-          ))}
-        </div>
+        <ol className="timeline" role="list" aria-label="Этапы установки ГБО">
+          {workSteps.map((step) => {
+            const Icon = step.icon;
+            return (
+              <li className="timeline-item" key={step.title}>
+                <div className="icon-badge" aria-hidden="true">
+                  <Icon size={22} />
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

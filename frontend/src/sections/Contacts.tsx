@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone, Timer } from "lucide-react";
 import { contactInfo } from "../data/site";
+import { SectionHeader } from "../components/SectionHeader";
 
 function TelegramIcon() {
   return (
@@ -32,10 +33,12 @@ export function Contacts() {
       id="contacts"
     >
       <div className="container">
-        <span className="eyebrow contact-eyebrow">Связаться с нами</span>
+        <SectionHeader
+          eyebrow="Связаться с нами"
+          title="Запишитесь на бесплатный технический осмотр"
+        />
         <div className="contacts-grid">
           <div className="contact-copy">
-            <h2>Запишитесь на бесплатный технический осмотр</h2>
             <p>
               Специалист проведет осмотр автомобиля, подберет оптимальную систему
               и рассчитает стоимость установки с учетом особенностей вашего

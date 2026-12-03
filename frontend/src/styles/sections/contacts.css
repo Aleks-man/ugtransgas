@@ -5,11 +5,6 @@
     url("../../assets/section-contact-request-bg.jpg") center / cover;
 }
 
-.contact-eyebrow {
-  display: inline-block;
-  margin-bottom: var(--heading-gap);
-}
-
 .contacts-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.7fr);

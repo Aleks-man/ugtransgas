@@ -81,7 +81,8 @@
 
 .service-card,
 .service-detail-card,
-.price-card {
+.price-card,
+.timeline-item {
   display: grid;
   min-width: 0;
   gap: var(--card-content-gap);
@@ -93,12 +94,14 @@
 }
 
 .service-card,
-.service-detail-card {
+.service-detail-card,
+.timeline-item {
   align-content: start;
 }
 
 .service-card h3,
-.service-detail-card h3 {
+.service-detail-card h3,
+.timeline-item h3 {
   color: var(--ink-950);
   font-size: var(--card-title-size);
   line-height: 1.2;
@@ -106,14 +109,16 @@
 
 .service-card p,
 .service-detail-card p,
-.price-card p {
+.price-card p,
+.timeline-item p {
   font-size: 16px;
   line-height: 1.55;
 }
 
 .service-card p,
 .work-card p,
-.price-card p {
+.price-card p,
+.timeline-item p {
   color: var(--text-muted);
 }
 
@@ -157,7 +162,8 @@
 @supports (grid-template-rows: subgrid) {
   .services-grid > .service-card,
   .service-detail-grid > .service-detail-card,
-  .pricing-grid > .price-card {
+  .pricing-grid > .price-card,
+  .timeline > .timeline-item {
     grid-row: span 3;
     grid-template-rows: subgrid;
   }
