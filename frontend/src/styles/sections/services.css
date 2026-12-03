@@ -12,7 +12,7 @@
 
 .equipment-band {
   position: relative;
-  min-height: 340px;
+  min-height: 280px;
   overflow: hidden;
   display: grid;
   align-items: end;
@@ -29,8 +29,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(22, 22, 21, 0.9), rgba(22, 22, 21, 0.54) 44%, rgba(22, 22, 21, 0.12)),
-    linear-gradient(0deg, rgba(22, 22, 21, 0.72), transparent 52%);
+    linear-gradient(90deg, rgba(22, 22, 21, 0.82), rgba(22, 22, 21, 0.38) 44%, rgba(22, 22, 21, 0.04)),
+    linear-gradient(0deg, rgba(22, 22, 21, 0.68), transparent 52%);
 }
 
 .equipment-band img {
@@ -49,16 +49,10 @@
   padding: 34px;
 }
 
-.equipment-band__content span {
-  color: var(--brand-yellow);
-  font-size: 13px;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-
 .equipment-band__content h3 {
   color: var(--paper);
-  font-size: clamp(28px, 3vw, 42px);
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.2;
 }
 
 .equipment-band__content p {
