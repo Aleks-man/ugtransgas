@@ -5,9 +5,14 @@
     url("../../assets/section-contact-request-bg.jpg") center / cover;
 }
 
+.contact-eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
 .contacts-grid {
   display: grid;
-  grid-template-columns: 0.9fr minmax(380px, 0.7fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.7fr);
   gap: 48px;
   align-items: start;
 }
@@ -17,10 +22,24 @@
   gap: 18px;
 }
 
+.contact-copy .button {
+  justify-self: start;
+}
+
+.contact-details {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
 .contact-list {
   display: grid;
   gap: 12px;
-  margin-top: 18px;
 }
 
 .contact-list a,
@@ -31,6 +50,7 @@
   gap: 12px;
   color: var(--ink-900);
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .contact-list svg {
@@ -99,77 +119,14 @@
   transform: translateY(-1px);
 }
 
-.lead-form {
-  display: grid;
-  gap: 14px;
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+@media (max-width: 1040px) {
+  .contacts-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.lead-form label {
-  display: grid;
-  gap: 8px;
-  color: var(--ink-950);
-  font-size: 14px;
-  font-weight: 900;
+@media (max-width: 760px) {
+  .contacts-grid {
+    gap: 22px;
+  }
 }
-
-.lead-form input,
-.lead-form textarea {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink-950);
-  font-size: 16px;
-  outline: none;
-  padding: 14px 15px;
-}
-
-.lead-form input:focus,
-.lead-form textarea:focus {
-  border-color: var(--brand-yellow);
-  box-shadow: 0 0 0 4px rgba(255, 242, 0, 0.28);
-}
-
-.lead-form textarea {
-  min-height: 118px;
-  resize: vertical;
-}
-
-.lead-form .form-consent {
-  grid-template-columns: 18px 1fr;
-  align-items: flex-start;
-  gap: 10px;
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.lead-form .form-consent input {
-  width: 18px;
-  height: 18px;
-  margin: 1px 0 0;
-  padding: 0;
-  accent-color: var(--brand-yellow);
-}
-
-.form-consent a {
-  color: var(--brand-red);
-  text-decoration: none;
-}
-
-.form-consent a:hover {
-  color: var(--brand-red-dark);
-}
-
-.form-note {
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-

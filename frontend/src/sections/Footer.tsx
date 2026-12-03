@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { Clock3, Mail, MapPin, Maximize2, MessageCircle, Minimize2, Phone, Send, X } from "lucide-react";
-import { AppLink } from "../components/AppLink";
 import { Logo } from "../components/Logo";
 import { contactInfo } from "../data/site";
-import { routes } from "../lib/navigation";
 
 const licenseImageUrl = "https://ugtransgas.ru/image/license.jpg";
 const currentYear = new Date().getFullYear();
@@ -95,8 +93,6 @@ export function Footer() {
           <span>© {currentYear} СТО ТрансГаз</span>
           <span>ИНН 910228288877</span>
           <span>ОГРН 323911200099945</span>
-          <AppLink to={routes.privacy}>Политика</AppLink>
-          <AppLink to={routes.agreement}>Пользовательское соглашение</AppLink>
           <button type="button" onClick={() => setIsLicenseOpen(true)}>
             Лицензии
           </button>

@@ -1,5 +1,4 @@
 import { Mail, MapPin, Phone, Timer } from "lucide-react";
-import { ContactForm } from "../components/ContactForm";
 import { contactInfo } from "../data/site";
 
 function TelegramIcon() {
@@ -32,66 +31,77 @@ export function Contacts() {
       className="section contacts-section section--soft-divider"
       id="contacts"
     >
-      <div className="container contacts-grid">
-        <div className="contact-copy">
-          <span className="eyebrow">Заявка</span>
-          <h2>Запишитесь на бесплатный технический осмотр</h2>
-          <p>
-            Специалист проведет осмотр автомобиля, подберет оптимальную систему
-            и рассчитает стоимость установки с учетом особенностей вашего
-            автомобиля.
-          </p>
-          <div className="contact-list">
-            <a href={contactInfo.phoneHref}>
-              <Phone size={20} />
-              {contactInfo.phone}
+      <div className="container">
+        <span className="eyebrow contact-eyebrow">Связаться с нами</span>
+        <div className="contacts-grid">
+          <div className="contact-copy">
+            <h2>Запишитесь на бесплатный технический осмотр</h2>
+            <p>
+              Специалист проведет осмотр автомобиля, подберет оптимальную систему
+              и рассчитает стоимость установки с учетом особенностей вашего
+              автомобиля.
+            </p>
+            <p>
+              Позвоните или напишите в удобный мессенджер, чтобы согласовать время
+              визита. Сообщите модель автомобиля — поможем с выбором оборудования.
+            </p>
+            <a className="button button--primary" href={contactInfo.phoneHref}>
+              <Phone size={18} />
+              Позвонить в сервис
             </a>
-            <a href={`mailto:${contactInfo.email}`}>
-              <Mail size={20} />
-              {contactInfo.email}
-            </a>
-            <a href={contactInfo.route} target="_blank" rel="noreferrer">
-              <MapPin size={20} />
-              {contactInfo.address}
-            </a>
-            <span>
-              <Timer size={20} />
-              {contactInfo.schedule}
-            </span>
           </div>
-
-          <div className="messenger-block">
-            <span>Мессенджеры и соцсети</span>
-            <div className="social-actions">
-              <a
-                className="social-link"
-                href={contactInfo.telegram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Telegram"
-              >
-                <TelegramIcon />
+          <div className="contact-details">
+            <div className="contact-list">
+              <a href={contactInfo.phoneHref}>
+                <Phone size={20} />
+                {contactInfo.phone}
               </a>
-              <a
-                className="social-link"
-                href={contactInfo.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="WhatsApp"
-              >
-                <WhatsappIcon />
+              <a href={`mailto:${contactInfo.email}`}>
+                <Mail size={20} />
+                {contactInfo.email}
               </a>
-              <span
-                className="social-link social-link--inactive"
-                aria-label="Instagram"
-                title="Instagram"
-              >
-                <InstagramIcon />
+              <a href={contactInfo.route} target="_blank" rel="noreferrer">
+                <MapPin size={20} />
+                {contactInfo.address}
+              </a>
+              <span>
+                <Timer size={20} />
+                {contactInfo.schedule}
               </span>
+            </div>
+
+            <div className="messenger-block">
+              <span>Мессенджеры и соцсети</span>
+              <div className="social-actions">
+                <a
+                  className="social-link"
+                  href={contactInfo.telegram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Telegram"
+                >
+                  <TelegramIcon />
+                </a>
+                <a
+                  className="social-link"
+                  href={contactInfo.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="WhatsApp"
+                >
+                  <WhatsappIcon />
+                </a>
+                <span
+                  className="social-link social-link--inactive"
+                  aria-label="Instagram"
+                  title="Instagram"
+                >
+                  <InstagramIcon />
+                </span>
+              </div>
             </div>
           </div>
         </div>
-        <ContactForm />
       </div>
     </section>
   );

@@ -30,7 +30,6 @@
   .page-hero__grid,
   .estimate-panel,
   .process-grid,
-  .contacts-grid,
   .gallery-layout {
     grid-template-columns: 1fr;
   }
@@ -558,10 +557,6 @@
 
   .section {
     padding: 30px 0;
-  }
-
-  .contacts-grid {
-    gap: 22px;
   }
 
   .timeline-item {

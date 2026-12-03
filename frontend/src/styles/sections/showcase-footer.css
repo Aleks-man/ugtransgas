@@ -4,8 +4,7 @@
 
 .service-card,
 .price-card,
-.timeline-item,
-.lead-form {
+.timeline-item {
   border-radius: 8px;
 }
 
@@ -182,7 +181,6 @@
 }
 
 .footer__links a,
-.footer__bottom a,
 .footer__bottom button {
   width: fit-content;
   padding: 0;
@@ -197,7 +195,6 @@
 }
 
 .footer__links a:hover,
-.footer__bottom a:hover,
 .footer__bottom button:hover {
   color: var(--brand-yellow);
 }
@@ -216,7 +213,6 @@
   text-align: center;
 }
 
-.footer__bottom a,
 .footer__bottom button {
   color: rgba(255, 253, 243, 0.7);
   font-size: 12px;
