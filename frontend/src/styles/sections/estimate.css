@@ -7,9 +7,9 @@
 .estimate-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--content-gap);
+  gap: var(--card-gap);
   align-items: center;
-  padding: 34px;
+  padding: var(--card-padding);
   border: 1px solid rgba(255, 242, 0, 0.24);
   border-radius: 8px;
   background: rgba(255, 253, 243, 0.055);
@@ -30,7 +30,8 @@
 .estimate-panel h2 {
   max-width: 640px;
   color: var(--paper);
-  font-size: clamp(28px, 3.2vw, 46px);
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.2;
 }
 
 .estimate-panel p {
