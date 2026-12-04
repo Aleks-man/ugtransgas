@@ -271,3 +271,9 @@
 .footer .logo__text span {
   color: rgba(255, 253, 243, 0.66);
 }
+
+@media (min-width: 1041px) {
+  .footer {
+    padding-top: var(--section-y);
+  }
+}
