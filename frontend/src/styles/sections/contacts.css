@@ -72,6 +72,26 @@
   color: var(--brand-red);
 }
 
+.contact-address__text {
+  min-width: 0;
+}
+
+.contact-address__hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--brand-red-dark);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-address:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 .messenger-block {
   display: grid;
   gap: 10px;

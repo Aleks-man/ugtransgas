@@ -37,9 +37,12 @@ export function Contacts() {
                 <Mail size={20} />
                 {contactInfo.email}
               </a>
-              <a href={contactInfo.route} target="_blank" rel="noreferrer">
+              <a className="contact-address" href={contactInfo.route} target="_blank" rel="noreferrer">
                 <MapPin size={20} />
-                {contactInfo.address}
+                <div className="contact-address__text">
+                  {contactInfo.address}
+                  <small className="contact-address__hint">Построить маршрут</small>
+                </div>
               </a>
               <span>
                 <Timer size={20} />
