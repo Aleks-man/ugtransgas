@@ -164,3 +164,22 @@
     grid-template-rows: subgrid;
   }
 }
+
+.service-card,
+.service-detail-card {
+  transition: border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover,
+  .service-detail-card:hover {
+    border-color: rgba(215, 25, 32, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-detail-card {
+    transition: none;
+  }
+}
