@@ -92,6 +92,23 @@
   backdrop-filter: blur(2px);
 }
 
+.page-hero--gallery .page-hero__panel {
+  align-items: center;
+  text-align: center;
+  border: none;
+  background: linear-gradient(
+    110deg,
+    rgba(55, 33, 32, 0.68) 0%,
+    rgba(30, 30, 27, 0.58) 50%,
+    rgba(53, 49, 30, 0.62) 100%
+  );
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.page-hero--gallery .page-hero__panel span {
+  justify-content: center;
+}
+
 .page-hero__panel span,
 .page-hero__panel a {
   display: flex;
