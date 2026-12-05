@@ -16,6 +16,7 @@ function getRequestedBrandSlug() {
 
 export function GalleryPage() {
   const brandSelectRef = useRef<HTMLDivElement | null>(null);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const [images, setImages] = useState<WorkImage[]>([]);
   const [activeSlug, setActiveSlug] = useState<string>("");
   const [visibleCount, setVisibleCount] = useState(pageSize);
@@ -58,6 +59,8 @@ export function GalleryPage() {
 
   const visibleImages = activeImages.slice(0, visibleCount);
   const activeLightboxImage = activeImageIndex === null ? null : activeImages[activeImageIndex];
+  const firstDotIndex = Math.max(0, Math.min((activeImageIndex ?? 0) - 3, activeImages.length - 7));
+  const visibleDotCount = Math.min(activeImages.length, 7);
 
   useEffect(() => {
     if (!isBrandMenuOpen) {
@@ -385,7 +388,6 @@ export function GalleryPage() {
           </button>
           <div
             className="gallery-lightbox__stage"
-            onClick={(event) => event.stopPropagation()}
           >
             <button
               className="gallery-lightbox__button gallery-lightbox__close"
@@ -398,8 +400,58 @@ export function GalleryPage() {
             <figure className="gallery-lightbox__figure">
               <img
                 src={activeLightboxImage.src}
+                onClick={(event) => event.stopPropagation()}
+                onTouchStart={(event) => {
+                  if (window.matchMedia("(max-width: 760px)").matches && event.touches.length === 1) {
+                    const touch = event.touches[0];
+                    swipeStartRef.current = { x: touch.clientX, y: touch.clientY };
+                  } else {
+                    swipeStartRef.current = null;
+                  }
+                }}
+                onTouchCancel={() => { swipeStartRef.current = null; }}
+                onTouchEnd={(event) => {
+                  const start = swipeStartRef.current;
+                  swipeStartRef.current = null;
+                  if (!start || event.touches.length > 0) return;
+                  const touch = event.changedTouches[0];
+                  const dx = touch.clientX - start.x;
+                  const dy = touch.clientY - start.y;
+                  if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                    if (dx < 0) showNextImage();
+                    else showPreviousImage();
+                  }
+                }}
                 alt={`Работа СТО ТрансГаз: ${activeLightboxImage.brand}`}
               />
+              <div
+                className="gallery-lightbox__dots"
+                role="status"
+                aria-label={((activeImageIndex ?? 0) + 1) + " / " + activeImages.length}
+              >
+                <div
+                  className="gallery-lightbox__dots-window"
+                  style={{ width: visibleDotCount * 13 + 1 }}
+                >
+                  <div
+                    className="gallery-lightbox__dots-track"
+                    style={{ transform: "translateX(" + (-firstDotIndex * 13) + "px)" }}
+                  >
+                    {activeImages.map((image, index) => (
+                      <span
+                        key={image.src}
+                        className={[
+                          "gallery-lightbox__dot",
+                          index === activeImageIndex ? "is-active" : "",
+                          (index === firstDotIndex && firstDotIndex > 0) ||
+                          (index === firstDotIndex + 6 && index < activeImages.length - 1) ? "is-continuation" : "",
+                        ].filter(Boolean).join(" ")}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
               <figcaption>{activeLightboxImage.brand}</figcaption>
             </figure>
           </div>
