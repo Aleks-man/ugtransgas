@@ -22,6 +22,8 @@ export function GalleryPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
   const [isBrandMenuOpen, setIsBrandMenuOpen] = useState(false);
+  const [brandQuery, setBrandQuery] = useState("");
+  const [hasSelectedBrand, setHasSelectedBrand] = useState(() => Boolean(getRequestedBrandSlug()));
 
   useEffect(() => {
     fetch("/works-gallery/manifest.json")
@@ -43,6 +45,10 @@ export function GalleryPage() {
         ([slug, brand]) => ({ slug, brand }),
       ),
     [images],
+  );
+
+  const filteredBrands = brands.filter(({ brand }) =>
+    brand.toLocaleLowerCase().includes(brandQuery.trim().toLocaleLowerCase()),
   );
 
   const activeImages = useMemo(
@@ -109,6 +115,7 @@ export function GalleryPage() {
   }, [activeImageIndex, activeImages.length]);
 
   function selectBrand(slug: string) {
+    setHasSelectedBrand(true);
     setActiveSlug(slug);
     setVisibleCount(pageSize);
     setActiveImageIndex(null);
@@ -190,20 +197,68 @@ export function GalleryPage() {
             <div className="gallery-layout">
               <div className="gallery-brand-select" ref={brandSelectRef}>
                 <span>Выбрать авто</span>
-                <button
-                  className="gallery-brand-select__trigger"
-                  onClick={() => setIsBrandMenuOpen((value) => !value)}
-                  type="button"
-                  aria-expanded={isBrandMenuOpen}
-                >
-                  {brands.find((brand) => brand.slug === activeSlug)?.brand ??
-                    "Марка авто"}
-                  <ChevronDown size={18} />
-                </button>
+                <div className="gallery-brand-select__field">
+                  <input
+                    className="gallery-brand-select__trigger"
+                    type="text"
+                    aria-label="Поиск марки автомобиля"
+                    aria-expanded={isBrandMenuOpen}
+                    aria-controls="gallery-brand-options"
+                    aria-haspopup="true"
+                    autoComplete="off"
+                    placeholder="Введите или выберите марку авто"
+                    value={isBrandMenuOpen ? brandQuery : (hasSelectedBrand ? (brands.find((brand) => brand.slug === activeSlug)?.brand ?? "") : "")}
+                    onFocus={() => {
+                      setBrandQuery("");
+                      setIsBrandMenuOpen(true);
+                    }}
+                    onClick={() => {
+                      if (!isBrandMenuOpen) {
+                        setBrandQuery("");
+                        setIsBrandMenuOpen(true);
+                      }
+                    }}
+                    onChange={(event) => {
+                      setBrandQuery(event.target.value);
+                      setIsBrandMenuOpen(true);
+                      const menu = brandSelectRef.current?.querySelector(".gallery-brand-select__menu");
+                      if (menu) menu.scrollTop = 0;
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") setIsBrandMenuOpen(false);
+                      if (event.key === "Enter" && isBrandMenuOpen && !event.nativeEvent.isComposing && filteredBrands.length > 0) {
+                        event.preventDefault();
+                        selectBrand(filteredBrands[0].slug);
+                      }
+                      if (event.key === "ArrowDown") {
+                        event.preventDefault();
+                        if (!isBrandMenuOpen) {
+                          setBrandQuery("");
+                          setIsBrandMenuOpen(true);
+                        } else {
+                          brandSelectRef.current?.querySelector<HTMLButtonElement>(".gallery-brand-select__option")?.focus();
+                        }
+                      }
+                    }}
+                  />
+                  <ChevronDown size={18} aria-hidden="true" />
+                </div>
 
                 {isBrandMenuOpen ? (
-                  <div className="gallery-brand-select__menu">
-                    {brands.map((brand) => (
+                  <div
+                    id="gallery-brand-options"
+                    className="gallery-brand-select__menu"
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") {
+                        brandSelectRef.current?.querySelector<HTMLInputElement>(".gallery-brand-select__trigger")?.focus();
+                        setIsBrandMenuOpen(false);
+                      }
+                    }}
+                  >
+                    {filteredBrands.length === 0 && (
+                      <p className="gallery-brand-select__empty" role="status">Марка не найдена</p>
+                    )}
+                    {filteredBrands.map((brand) => (
                       <button
                         className={
                           activeSlug === brand.slug
